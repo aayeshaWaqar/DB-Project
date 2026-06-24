@@ -1,8 +1,8 @@
-// Hotel Management System - Advanced Database Project
-//A complete relational database system for managing hotel operations, including room bookings,
-// guest details, billing, employee roles, and advanced features like overlap prevention and automatic bill calculation.
+Hotel Management System - Advanced Database Project
+A complete relational database system for managing hotel operations, including room bookings,
+guest details, billing, employee roles, and advanced features like overlap prevention and automatic bill calculation.
 
-//Project Overview
+Project Overview
 
 This project implements a Hotel Management System using Oracle SQL & PL/SQL.  
 Key highlights:
@@ -13,8 +13,7 @@ Key highlights:
 - Advanced database objects: Views, Functions, Stored Procedures, Triggers
 - Custom reports for occupancy, revenue, unpaid bills, etc.
 
-// Features
-
+Features
 - Core Entities: Rooms, Room Types, Bookings, Guests, Bills, Employees, Roles
 - Many-to-Many Relationships: Booking ↔ Guest, Employee ↔ Role (using associative tables)
 - Data Integrity: Primary keys, Foreign keys, Constraints, Default values
@@ -25,9 +24,8 @@ Key highlights:
   - Stored Procedures (e.g., add new booking, update room charges)
   - Triggers (prevent overlapping bookings for same room, auto-update bill totals)
 
-// Database Schema
-
-// Main Tables
+Database Schema
+Main Tables
 - ROOM (RoomNo PK, RoomType FK, Occupancy)
 - ROOMTYPE (RoomType PK, RoomPrice, DefaultRoomPrice, RoomDesc)
 - BOOKING (BookingID PK, RoomNo FK, BookingDate, ArrivalDate, DepartureDate, NumAdults, NumChildren, ...)
@@ -36,36 +34,24 @@ Key highlights:
 - EMPLOYEE (EmployeeID PK, RoleID FK, FirstName, Salary, ...)
 - ROLE (RoleID PK, RoleTitle, RoleDesc)
 
-// Associative Tables
+Associative Tables
 - BOOKING_GUEST (BookingID FK + GuestID FK → Composite PK)
 - EMPLOYEE_ROLE (EmployeeID FK + RoleID FK → Composite PK)
 
-// Normalization Journey
+Normalization Journey
 - 1NF → Atomic values, no repeating groups
 - 2NF → Removed partial dependencies (e.g., RoomType details separated)
 - 3NF → Removed transitive dependencies (e.g., many-to-many for bookings & guests)
 
 (Full ERD and detailed schema in the project report PDF)
 
-// Technologies Used
+Technologies Used
 
 - Oracle Database (compatible with 11g and later versions)
 - Oracle SQL Developer (for development and testing)
 - PL/SQL for procedures, functions, and triggers
 
-// Repository Structure
-
-Hotel_Management_System/
-├── tables.sql                # All CREATE TABLE statements (schema creation)
-├── views.sql                 # Views definitions
-├── functions.sql             # PL/SQL functions (e.g., total bill calculation, guest full name)
-├── procedures.sql            # Stored procedures (e.g., add new booking, update charges)
-├── triggers.sql              # Triggers (e.g., prevent overlapping bookings, auto-update bill)
-├── queries.sql               # Reports & SELECT queries (guest summary, occupancy, revenue, etc.)
-├── README.md                 # This file
-└── DATABASE_PROJECT[2].pdf   # Full project report with screenshots, ERD, and details
-
-// How to Run / Test the Project
+ How to Run / Test the Project
 
 1. Quick & Free (No Installation Needed)  
    Go to: https://livesql.oracle.com  
@@ -85,7 +71,7 @@ Hotel_Management_System/
 
 Note: Code is Oracle 11g compatible and runs unchanged on 19c/21c/23c.
 
-// Screenshots / Demo
+Screenshots / Demo
 
 - ER Diagram  
 - Table creation output  
@@ -93,7 +79,7 @@ Note: Code is Oracle 11g compatible and runs unchanged on 19c/21c/23c.
 
 Full details and screenshots → [Project_Report.pdf](docs/Project_Report.pdf)
 
-// Acknowledgments
+Acknowledgments
 
 Submitted as part of Database course at Punjab University College of Information Technology (PUCIT).
 
